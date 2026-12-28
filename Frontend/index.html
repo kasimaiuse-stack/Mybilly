@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mybilly - Smart Electricity Prediction</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg main-navbar">
+    <div class="container">
+
+        <a class="navbar-brand logo" href="index.html">
+            <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+            Mybilly<span class="logo-dot">.</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mainMenu"
+            aria-controls="mainMenu" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainMenu">
+
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#features">Features</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#how-it-works">How It Works</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+            </ul>
+
+            <div class="navbar-buttons">
+                <a href="login.html" class="login-link">Login</a>
+                <a href="register.html" class="btn-primary">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+    <div class="hero-decoration hero-decoration-one"></div>
+    <div class="hero-decoration hero-decoration-two"></div>
+
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-6 hero-left">
+
+                <div class="hero-tag">
+                    <span class="tag-dot"></span>
+                    SMART ELECTRICITY MANAGEMENT
+                </div>
+
+                <h1>
+                    Take Control of
+                    Your Electricity
+                    <span>With Smart AI.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Predict your next electricity bill before it arrives.
+                    Understand your energy consumption and make smarter
+                    decisions with Mybilly.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="register.html" class="btn-primary hero-btn">
+                        Start for Free
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#features" class="btn-secondary hero-btn">
+                        Explore Features
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Smart Bill Prediction
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Easy Analytics
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT DASHBOARD PREVIEW -->
+            <div class="col-lg-6 hero-right">
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-top">
+                        <div>
+                            <span class="small-label">YOUR OVERVIEW</span>
+                            <h5>Electricity Dashboard</h5>
+                        </div>
+
+                        <div class="dashboard-menu">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </div>
+                    </div>
+
+
+                    <!-- BILL BOX -->
+                    <div class="predicted-card">
+
+                        <div class="predicted-heading">
+                            <span>Predicted Next Bill</span>
+                            <span class="prediction-icon">
+                                <i class="fa-solid fa-bolt"></i>
+                            </span>
+                        </div>
+
+                        <h2>₹2,172.65</h2>
+
+                        <div class="prediction-footer">
+                            <span>Estimated amount</span>
+                            <span class="prediction-status">
+                                <i class="fa-solid fa-check"></i> AI Prediction
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- STATISTICS -->
+                    <div class="row g-3 dashboard-stats">
+
+                        <div class="col-6">
+                            <div class="dashboard-stat">
+                                <div class="stat-icon blue-icon">
+                                    <i class="fa-solid fa-plug"></i>
+                                </div>
+
+                                <span>Current Usage</span>
+                                <h4>250 <small>kWh</small></h4>
+                                <p>Electricity units</p>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="dashboard-stat">
+                                <div class="stat-icon green-icon">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+
+                                <span>Billing Period</span>
+                                <h4>30 <small>Days</small></h4>
+                                <p>Current cycle</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHART -->
+                    <div class="usage-chart">
+
+                        <div class="chart-header">
+                            <div>
+                                <h6>Energy Consumption</h6>
+                                <span>Weekly usage overview</span>
+                            </div>
+
+                            <span class="chart-period">This Week</span>
+                        </div>
+
+                        <div class="chart-bars">
+
+                            <div class="bar-column">
+                                <div class="bar" style="height:45%"></div>
+                                <span>Mon</span>
+                            </div>
+
+                            <div class="bar-column">
+                                <div class="bar" style="height:65%"></div>
+                                <span>Tue</span>
+                            </div>
+
+                            <div class="bar-column">
+                                <div class="bar" style="height:52%"></div>
+                                <span>Wed</span>
+                            </div>
+
+                            <div class="bar-column">
+                                <div class="bar active-bar" style="height:85%"></div>
+                                <span>Thu</span>
+                            </div>
+
+                            <div class="bar-column">
+                                <div class="bar" style="height:70%"></div>
+                                <span>Fri</span>
+                            </div>
+
+                            <div class="bar-column">
+                                <div class="bar" style="height:95%"></div>
+                                <span>Sat</span>
+                            </div>
+
+                            <div class="bar-column">
+                                <div class="bar" style="height:60%"></div>
+                                <span>Sun</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- FLOATING CARD -->
+                <div class="floating-card">
+                    <div class="floating-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <div>
+                        <h6>Smart Insights</h6>
+                        <p>Your energy data is ready!</p>
+                    </div>
+
+                    <i class="fa-solid fa-circle-check floating-check"></i>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURES SECTION -->
+<section class="features-section" id="features">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">OUR FEATURES</span>
+
+            <h2>
+                Everything You Need,
+                <span>All in One Place.</span>
+            </h2>
+
+            <p>
+                Manage your electricity expenses with intelligent tools
+                designed to make your life easier.
+            </p>
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+
+                    <div class="feature-icon sky-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+
+                    <h4>Smart Bill Prediction</h4>
+
+                    <p>
+                        Predict your next electricity bill using your
+                        previous electricity usage and AI technology.
+                    </p>
+
+                    <a href="login.html">
+                        Explore More <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+
+                    <div class="feature-icon green-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+
+                    <h4>Energy Analytics</h4>
+
+                    <p>
+                        View your electricity usage through clear charts,
+                        statistics and useful energy insights.
+                    </p>
+
+                    <a href="login.html">
+                        Explore More <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+
+                    <div class="feature-icon purple-icon">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+
+                    <h4>Prediction History</h4>
+
+                    <p>
+                        Access your previous bill predictions and
+                        keep your electricity records organized.
+                    </p>
+
+                    <a href="login.html">
+                        Explore More <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how-it-works">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">HOW IT WORKS</span>
+
+            <h2>
+                Start Predicting in
+                <span>Three Simple Steps.</span>
+            </h2>
+
+            <p>
+                Getting started with Mybilly is simple and easy.
+            </p>
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="step-card">
+
+                    <div class="step-number">01</div>
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+
+                    <h4>Create Account</h4>
+
+                    <p>
+                        Register your account and get access to your
+                        personal electricity dashboard.
+                    </p>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="step-card">
+
+                    <div class="step-number">02</div>
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+
+                    <h4>Enter Usage Details</h4>
+
+                    <p>
+                        Enter your previous bill, electricity units
+                        and appliance usage information.
+                    </p>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="step-card">
+
+                    <div class="step-number">03</div>
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <h4>Get Your Prediction</h4>
+
+                    <p>
+                        Let the machine learning model estimate
+                        your upcoming electricity bill.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+    <div class="container">
+
+        <div class="about-box">
+
+            <div class="about-content">
+
+                <span class="section-label">ABOUT MYBILLY</span>
+
+                <h2>
+                    Make Smarter Decisions
+                    About Your Electricity.
+                </h2>
+
+                <p>
+                    Mybilly is an intelligent electricity bill prediction
+                    platform that uses machine learning to estimate
+                    future electricity expenses based on usage history.
+                </p>
+
+                <a href="register.html" class="btn-primary">
+                    Get Started Now
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="about-illustration">
+                <div class="about-circle">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+
+                <div class="about-mini-card">
+                    <i class="fa-solid fa-leaf"></i>
+                    Smart Energy Management
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-5">
+
+                <a class="navbar-brand logo footer-logo" href="index.html">
+                    <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+                    Mybilly<span class="logo-dot">.</span>
+                </a>
+
+                <p class="footer-description">
+                    Smart electricity prediction and energy management
+                    made simple for everyone.
+                </p>
+
+            </div>
+
+
+            <div class="col-lg-2 col-6">
+                <h6>Quick Links</h6>
+                <a href="index.html">Home</a>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+            </div>
+
+
+            <div class="col-lg-2 col-6">
+                <h6>Account</h6>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+                <a href="dashboard.html">Dashboard</a>
+            </div>
+
+
+            <div class="col-lg-3">
+                <h6>Our Platform</h6>
+                <p class="footer-note">
+                    Smarter Energy.
+                    Better Decisions.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            <p>© 2026 Mybilly. All rights reserved.</p>
+            <p>Made for Smarter Energy Management.</p>
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

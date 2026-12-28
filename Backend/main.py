@@ -3,11 +3,17 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 import joblib
 from Backend.database import register_user,login_user,save_electricity_record,get_electricity_history,get_dashboard_data 
-
+from fastapi.middleware.cors import CORSMiddleware
    
 
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Load ML Model
 model = joblib.load("electricity_model.pkl")

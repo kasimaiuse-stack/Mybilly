@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bill Prediction | Mybilly</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #F5F9FE;
+            color: #172B4D;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 255px;
+            background: #FFFFFF;
+            border-right: 1px solid #EAF0F6;
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: 800;
+            color: #0EA5E9;
+            text-decoration: none;
+            padding: 0 12px;
+            margin-bottom: 40px;
+        }
+
+        .sidebar-label {
+            color: #9AA8B8;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 0 13px;
+            margin-bottom: 13px;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sidebar-menu a {
+            text-decoration: none;
+            color: #718096;
+            padding: 13px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .sidebar-menu a i {
+            width: 24px;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #E0F2FE;
+            color: #0284C7;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .sidebar-bottom a {
+            display: block;
+            text-decoration: none;
+            color: #718096;
+            padding: 13px 14px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .sidebar-bottom a i {
+            width: 24px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 82px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #EAF0F6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+        }
+
+        .page-title {
+            font-size: 21px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .page-subtitle {
+            color: #94A3B8;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #E0F2FE;
+            color: #0284C7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .profile-name {
+            font-size: 13px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .profile-role {
+            color: #94A3B8;
+            font-size: 11px;
+            margin: 3px 0 0;
+        }
+
+        .content-area {
+            padding: 32px 35px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .welcome-section {
+            margin-bottom: 25px;
+        }
+
+        .welcome-section h2 {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .welcome-section p {
+            color: #94A3B8;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* Information Banner */
+        .info-banner {
+            background: #E0F2FE;
+            border: 1px solid #BAE6FD;
+            border-radius: 13px;
+            padding: 17px 20px;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .info-banner i {
+            color: #0284C7;
+            font-size: 22px;
+        }
+
+        .info-banner strong {
+            display: block;
+            color: #0369A1;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .info-banner span {
+            color: #47758D;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Form Card */
+        .prediction-card {
+            background: #FFFFFF;
+            border: 1px solid #EAF0F6;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(14,165,233,0.03);
+        }
+
+        .form-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 27px;
+        }
+
+        .form-heading-icon {
+            width: 45px;
+            height: 45px;
+            background: #E0F2FE;
+            color: #0284C7;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .form-heading h3 {
+            font-size: 17px;
+            font-weight: 800;
+            margin: 0 0 5px;
+        }
+
+        .form-heading p {
+            font-size: 11px;
+            color: #94A3B8;
+            margin: 0;
+        }
+
+        .section-heading {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0284C7;
+            margin: 25px 0 17px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #EAF0F6;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #344563;
+            margin-bottom: 9px;
+        }
+
+        .form-control,
+        .form-select {
+            height: 49px;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #172B4D;
+            box-shadow: none !important;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #38BDF8;
+            box-shadow: 0 0 0 3px rgba(56,189,248,0.12) !important;
+        }
+
+        .input-help {
+            font-size: 10px;
+            color: #94A3B8;
+            margin-top: 7px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .predict-button {
+            background: #0EA5E9;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 24px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .predict-button:hover {
+            background: #0284C7;
+            transform: translateY(-2px);
+        }
+
+        .predict-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .reset-button {
+            background: #F1F5F9;
+            color: #64748B;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 22px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* Result Card */
+        .result-card {
+            display: none;
+            margin-top: 25px;
+            background: #FFFFFF;
+            border: 1px solid #BAE6FD;
+            border-radius: 18px;
+            padding: 30px;
+            animation: resultAppear 0.5s ease;
+        }
+
+        @keyframes resultAppear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .result-title {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .success-badge {
+            background: #D1FAE5;
+            color: #059669;
+            border-radius: 20px;
+            padding: 7px 12px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .result-amount-box {
+            background: linear-gradient(135deg, #E0F2FE, #F0F9FF);
+            border-radius: 15px;
+            padding: 28px;
+            text-align: center;
+            margin: 22px 0;
+        }
+
+        .result-label {
+            color: #64748B;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .result-amount {
+            font-size: 40px;
+            font-weight: 800;
+            color: #0284C7;
+        }
+
+        .result-note {
+            color: #64748B;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        .result-footer {
+            color: #94A3B8;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .error-message {
+            display: none;
+            color: #DC2626;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-radius: 10px;
+            padding: 13px;
+            font-size: 12px;
+            margin-top: 18px;
+        }
+
+        .mobile-menu-button {
+            display: none;
+            background: #E0F2FE;
+            color: #0284C7;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 12px;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -270px;
+                top: 0;
+                bottom: 0;
+                z-index: 1000;
+                transition: 0.3s;
+                box-shadow: 5px 0 20px rgba(0,0,0,0.08);
+            }
+
+            .sidebar.show {
+                left: 0;
+            }
+
+            .mobile-menu-button {
+                display: block;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .content-area {
+                padding: 25px 18px;
+            }
+
+            .prediction-card,
+            .result-card {
+                padding: 20px;
+            }
+
+            .profile-role {
+                display: none;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .page-title {
+                font-size: 17px;
+            }
+
+            .profile-name {
+                display: none;
+            }
+
+            .welcome-section h2 {
+                font-size: 21px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .predict-button,
+            .reset-button {
+                width: 100%;
+            }
+
+            .result-amount {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="index.html" class="brand">
+            <i class="fa-solid fa-bolt"></i> Mybilly
+        </a>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="prediction.html" class="active">
+                <i class="fa-solid fa-calculator"></i> Bill Prediction
+            </a>
+
+            <a href="history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i> Prediction History
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i> My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-label">ACCOUNT</div>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+
+            <a href="#" id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="mobile-menu-button" id="menuButton">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1 class="page-title">Bill Prediction</h1>
+                    <p class="page-subtitle">AI-powered electricity bill estimation</p>
+                </div>
+
+            </div>
+
+            <div class="profile-info">
+
+                <div class="text-end">
+                    <p class="profile-name" id="topUserName">Mybilly User</p>
+                    <p class="profile-role">Personal Account</p>
+                </div>
+
+                <div class="profile-avatar" id="profileAvatar">U</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Page Content -->
+        <section class="content-area">
+
+            <div class="welcome-section">
+                <h2>Predict Your Next Electricity Bill ⚡</h2>
+                <p>Enter your electricity usage information to get an AI-powered estimate.</p>
+            </div>
+
+
+            <!-- Information Banner -->
+            <div class="info-banner">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+                <div>
+                    <strong>Get a smarter electricity estimate</strong>
+                    <span>
+                        Fill in your previous bill and current usage details.
+                        Mybilly AI will estimate your next electricity bill.
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- Prediction Form -->
+            <div class="prediction-card">
+
+                <div class="form-heading">
+
+                    <div class="form-heading-icon">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+
+                    <div>
+                        <h3>Electricity Information</h3>
+                        <p>Enter all required details below.</p>
+                    </div>
+
+                </div>
+
+
+                <form id="predictionForm">
+
+                    <!-- Bill Information -->
+                    <div class="section-heading">
+                        <i class="fa-solid fa-receipt me-2"></i>
+                        Previous Bill Information
+                    </div>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">Previous Bill Amount (₹)</label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                id="previous_bill_amount"
+                                min="0"
+                                step="any"
+                                placeholder="Example: 2000"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">Previous Units (kWh)</label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                id="previous_units"
+                                min="0"
+                                step="any"
+                                placeholder="Example: 220"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">Current Units (kWh)</label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                id="current_units"
+                                min="0"
+                                step="any"
+                                placeholder="Example: 250"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">Billing Days</label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                id="billing_days"
+                                min="1"
+                                max="366"
+                                placeholder="Example: 30"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Appliance Usage -->
+                    <div class="section-heading">
+                        <i class="fa-solid fa-plug me-2"></i>
+                        Appliance Usage Details
+                    </div>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">AC Usage Hours (Daily)</label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                id="ac_usage_hours"
+                                min="0"
+                                max="24"
+                                step="any"
+                                placeholder="Example: 6"
+                                required
+                            >
+
+                            <div class="input-help">Enter average daily AC usage.</div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">Fan Usage Hours (Daily)</label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                id="fan_usage_hours"
+                                min="0"
+                                max="24"
+                                step="any"
+                                placeholder="Example: 10"
+                                required
+                            >
+
+                            <div class="input-help">Enter average daily fan usage.</div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">Other Appliance Hours (Daily)</label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                id="other_appliance_hours"
+                                min="0"
+                                max="24"
+                                step="any"
+                                placeholder="Example: 5"
+                                required
+                            >
+
+                            <div class="input-help">Enter average daily usage of other appliances.</div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">Number of People</label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                id="num_people"
+                                min="1"
+                                placeholder="Example: 4"
+                                required
+                            >
+
+                            <div class="input-help">Total people living in your home.</div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Season -->
+                    <div class="section-heading">
+                        <i class="fa-solid fa-cloud-sun me-2"></i>
+                        Season Information
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">Select Season</label>
+
+                            <select class="form-select" id="season" required>
+
+                                <option value="">Choose Season</option>
+                                <option value="Summer">Summer</option>
+                                <option value="Winter">Winter</option>
+                                <option value="Monsoon">Monsoon</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Error -->
+                    <div class="error-message" id="errorMessage"></div>
+
+
+                    <!-- Buttons -->
+                    <div class="form-actions">
+
+                        <button type="submit" class="predict-button" id="predictButton">
+                            <i class="fa-solid fa-wand-magic-sparkles me-2"></i>
+                            Predict My Next Bill
+                        </button>
+
+                        <button type="reset" class="reset-button">
+                            <i class="fa-solid fa-rotate-left me-2"></i>
+                            Reset Form
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- Prediction Result -->
+            <div class="result-card" id="resultCard">
+
+                <div class="result-top">
+
+                    <div class="result-title">
+                        <i class="fa-solid fa-circle-check me-2" style="color:#10B981;"></i>
+                        Prediction Completed
+                    </div>
+
+                    <span class="success-badge">AI Generated</span>
+
+                </div>
+
+
+                <div class="result-amount-box">
+
+                    <div class="result-label">Your Predicted Next Electricity Bill</div>
+
+                    <div class="result-amount" id="predictedAmount">
+                        ₹0.00
+                    </div>
+
+                    <div class="result-note">
+                        Estimated amount based on your electricity usage.
+                    </div>
+
+                </div>
+
+
+                <p class="result-footer">
+                    <i class="fa-solid fa-circle-info me-1"></i>
+                    This is an AI-based estimate, not an official electricity bill.
+                    Actual charges may vary.
+                </p>
+
+                <a href="history.html" class="predict-button d-inline-block text-decoration-none mt-2">
+                    View Prediction History
+                    <i class="fa-solid fa-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    // Check Login
+    const userId = localStorage.getItem("user_id");
+
+    if (!userId) {
+
+        alert("Please login first!");
+
+        window.location.href = "login.html";
+
+    }
+
+
+    // Show User Information
+    const savedEmail = localStorage.getItem("user_email");
+
+    if (savedEmail) {
+
+        document.getElementById("topUserName").innerText = savedEmail;
+
+        document.getElementById("profileAvatar").innerText =
+            savedEmail.charAt(0).toUpperCase();
+
+    }
+
+
+    // Mobile Sidebar
+    document.getElementById("menuButton").addEventListener("click", function () {
+
+        document.getElementById("sidebar").classList.toggle("show");
+
+    });
+
+
+    // Logout
+    document.getElementById("logoutButton").addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        localStorage.removeItem("user_id");
+        localStorage.removeItem("user_email");
+
+        window.location.href = "login.html";
+
+    });
+
+
+    // Currency Format
+    function formatCurrency(value) {
+
+        return "₹" + Number(value).toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    }
+
+
+    // Prediction Form
+    document.getElementById("predictionForm").addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const button = document.getElementById("predictButton");
+        const errorMessage = document.getElementById("errorMessage");
+        const resultCard = document.getElementById("resultCard");
+
+        errorMessage.style.display = "none";
+        resultCard.style.display = "none";
+
+
+        // Get Form Values
+        const previousBill = Number(document.getElementById("previous_bill_amount").value);
+        const previousUnits = Number(document.getElementById("previous_units").value);
+        const currentUnits = Number(document.getElementById("current_units").value);
+        const billingDays = Number(document.getElementById("billing_days").value);
+
+        const acHours = Number(document.getElementById("ac_usage_hours").value);
+        const fanHours = Number(document.getElementById("fan_usage_hours").value);
+        const otherHours = Number(document.getElementById("other_appliance_hours").value);
+
+        const numPeople = Number(document.getElementById("num_people").value);
+        const season = document.getElementById("season").value;
+
+
+        // Validate Appliance Hours
+        if (acHours + fanHours + otherHours > 72) {
+
+            errorMessage.innerText =
+                "The combined daily appliance usage hours cannot exceed 72 hours.";
+
+            errorMessage.style.display = "block";
+
+            return;
+
+        }
+
+
+        // Prepare API Data
+        const predictionData = {
+
+            user_id: Number(userId),
+
+            previous_bill_amount: previousBill,
+            previous_units: previousUnits,
+            current_units: currentUnits,
+
+            ac_usage_hours: acHours,
+            fan_usage_hours: fanHours,
+            other_appliance_hours: otherHours,
+
+            num_people: numPeople,
+            billing_days: billingDays,
+            season: season
+
+        };
+
+
+        // Loading Button
+        button.disabled = true;
+
+        button.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin me-2"></i> Predicting Your Bill...';
+
+
+        try {
+
+            // Call FastAPI Prediction API
+            const response = await fetch("http://127.0.0.1:8000/predict", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(predictionData)
+
+            });
+
+
+            const data = await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail || data.message || "Prediction failed. Please check your details."
+                );
+
+            }
+
+
+            // Read Prediction Result
+            const predictedBill =
+                data.predicted_next_bill ??
+                data.predicted_bill ??
+                data.predicted_bill_amount ??
+                data.prediction;
+
+
+            if (predictedBill === undefined || predictedBill === null ||
+                !Number.isFinite(Number(predictedBill))) {
+
+                throw new Error("Prediction result was not found in API response.");
+
+            }
+
+
+            // Display Result
+            document.getElementById("predictedAmount").innerText =
+                formatCurrency(predictedBill);
+
+            resultCard.style.display = "block";
+
+            resultCard.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+
+        } catch (error) {
+
+            errorMessage.innerText = error.message;
+
+            errorMessage.style.display = "block";
+
+        } finally {
+
+            button.disabled = false;
+
+            button.innerHTML =
+                '<i class="fa-solid fa-wand-magic-sparkles me-2"></i> Predict My Next Bill';
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
